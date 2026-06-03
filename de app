@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<!-- ═══════════════════════════════════════════
+     KLUSJES TOPPERS — Volledige broncode
+     Sectie 1: HTML HEAD         regels 1–8
+     Sectie 2: CSS               binnen <style>
+     Sectie 3: HTML BODY         na </style>
+     Sectie 4: JAVASCRIPT        binnen <script>
+═══════════════════════════════════════════ -->
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Klusjes Toppers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- ═══════════════════════════════════════════
+     CSS — STIJLEN
+═══════════════════════════════════════════ -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;}
+:root{
+  --bg:#FFFFFF;--s1:#F8FAFF;--s2:#EFF3FB;--s3:#E2E8F4;
+  --border:rgba(30,60,140,0.08);--border2:rgba(30,60,140,0.14);
+  --t1:#0F172A;--t2:#475569;--t3:#94A3B8;
+  --accent:#2563EB;--accent2:#1D4ED8;
+  --cleaning:#0EA5E9;--cleaning-dim:rgba(14,165,233,0.10);
+  --garden:#16A34A;--garden-dim:rgba(22,163,74,0.10);
+  --moving:#EA580C;--moving-dim:rgba(234,88,12,0.10);
+  --repairs:#CA8A04;--repairs-dim:rgba(202,138,4,0.10);
+  --study:#7C3AED;--study-dim:rgba(124,58,237,0.10);
+  --other:#DB2777;--other-dim:rgba(219,39,119,0.10);
+  --purple:#7C3AED;--purple-dim:rgba(124,58,237,0.10);
+  --amber:#D97706;--amber-dim:rgba(217,119,6,0.10);
+  --sky:#0EA5E9;--sky-dim:rgba(14,165,233,0.10);
+  --green:#16A34A;--green-dim:rgba(22,163,74,0.10);
+  --rose:#DB2777;--rose-dim:rgba(219,39,119,0.10);
+  --orange:#EA580C;--orange-dim:rgba(234,88,12,0.10);
+  --like:#16A34A;--nope:#DC2626;
+  --r:14px;--r-lg:20px;--r-xl:26px;
+  --nav-h:72px;--phone-w:390px;--safe-top:44px;
+}
+
+/* ── TELEFOON SHELL ── */
+body{
+  background:#E8EEFF;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;font-family:'Instrument Sans',sans-serif;
+  background-image:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(37,99,235,0.08),transparent);
+}
+.phone-shell{
+  width:var(--phone-w);height:100vh;max-height:860px;
+  background:var(--bg);border-radius:48px;overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(30,60,140,0.10),0 40px 80px rgba(30,60,140,0.18),inset 0 1px 0 rgba(255,255,255,0.9);
+}
+@media(max-width:430px){
+  body{background:#E8EEFF;}
+  .phone-shell{width:100vw;max-height:100vh;border-radius:0;box-shadow:none;}
+}
+
+/* ── NOTCH / STATUS BAR ── */
+.notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;background:#1E293B;border-radius:0 0 20px 20px;
+  z-index:999;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.notch-cam{width:10px;height:10px;border-radius:50%;background:#334155;}
+.notch-pill{width:60px;height:4px;border-radius:2px;background:#334155;}
+.status-bar{
+  height:var(--safe-top);display:flex;align-items:flex-end;
+  padding:0 28px 8px;justify-content:space-between;
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:var(--t3);
+  position:relative;z-index:10;flex-shrink:0;
+}
+
+/* ── APP BODY & PAGINA'S ── */
+.app-body{height:calc(100% - var(--safe-top));display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.page{display:none;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;}
+.page::-webkit-scrollbar{display:none;}
+.page.active{display:flex;flex-direction:column;}
+
+/* ── TOPBAR ── */
+.topbar{padding:16px 20px 10px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--t1);}
+.logo span{color:var(--accent);}
+.topbar-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--t1);}
+.topbar-sub{font-size:13px;color:var(--t3);margin-top:1px;}
+
+/* ── ONDERIN NAVIGATIE ── */
+.bottom-nav{
+  height:var(--nav-h);flex-shrink:0;
+  background:rgba(255,255,255,0.96);border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-around;padding:0 8px 10px;
+  backdrop-filter:blur(20px);
+}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;padding:6px 12px;border-radius:12px;
+  color:var(--t3);transition:all 0.2s;position:relative;
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.3px;
+  text-transform:uppercase;min-width:52px;border:none;background:none;
+}
+.nav-btn svg{width:22px;height:22px;stroke-width:1.8;transition:all 0.2s;}
+.nav-btn.active{color:var(--accent);}
+.nav-btn.active svg{stroke:var(--accent);}
+.nav-dot{position:absolute;top:5px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--rose);border:1.5px solid #fff;display:none;}
+.nav-dot.show{display:block;}
+
+/* ── FILTER CHIPS (swipe pagina) ── */
+.filter-scroll{display:flex;gap:7px;padding:0 20px 14px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;}
+.filter-scroll::-webkit-scrollbar{display:none;}
+.chip{
+  background:var(--s2);border:1.5px solid var(--border2);
+  color:var(--t2);padding:8px 14px;border-radius:20px;
+  font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;
+  font-family:'Instrument Sans',sans-serif;transition:all 0.18s;flex-shrink:0;
+}
+.chip.on{background:var(--accent);color:#fff;font-weight:600;border-color:var(--accent);}
+.chip:not(.on):active{background:var(--s3);}
+
+/* ── ALGEMENE KAART ── */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+
+/* ════════════════════════════
+   CSS: ONBOARDING / SPLASH
+════════════════════════════ */
+#page-splash{
+  background:var(--bg);align-items:center;justify-content:center;
+  padding:40px 28px;text-align:center;
+  background-image:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(37,99,235,0.10),transparent);
+}
+.splash-logo{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;margin-bottom:6px;}
+.splash-logo span{color:var(--accent);}
+.splash-tag{font-size:14px;color:var(--t2);margin-bottom:48px;line-height:1.6;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.splash-h{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1.2;margin-bottom:12px;}
+.splash-h span{color:var(--accent);}
+.splash-p{font-size:15px;color:var(--t2);line-height:1.6;margin-bottom:40px;}
+.role-cards{display:flex;flex-direction:column;gap:10px;width:100%;margin-bottom:28px;}
+.role-card{
+  display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--r);
+  border:1.5px solid var(--border2);cursor:pointer;transition:all 0.2s;text-align:left;background:none;
+}
+.role-card:hover,.role-card:active{border-color:var(--accent);background:rgba(37,99,235,0.05);}
+.role-emoji{font-size:28px;}
+.role-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1);}
+.role-desc{font-size:13px;color:var(--t2);margin-top:2px;}
+.skip-link{font-size:13px;color:var(--t3);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+
+/* ════════════════════════════
+   CSS: SWIPE DECK
+════════════════════════════ */
+#page-swipe{position:relative;}
+.swipe-topbar{padding:14px 20px 8px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.swipe-logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
+.swipe-logo span{color:var(--accent);}
+.swipe-counter{
+  display:flex;align-items:center;gap:6px;
+  background:var(--s2);border:1px solid var(--border2);border-radius:20px;padding:6px 12px;cursor:pointer;
+}
+.swipe-counter-num{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--t1);}
+.swipe-counter-label{font-size:12px;color:var(--t2);}
+.swipe-counter-icon{font-size:14px;}
+.deck-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 20px;position:relative;}
+.deck-area{width:100%;max-width:360px;height:420px;position:relative;}
+
+/* Swipe kaart */
+.swipe-card{
+  position:absolute;inset:0;background:#FFFFFF;
+  box-shadow:0 8px 32px rgba(30,60,140,0.10);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:24px 22px 20px;
+  cursor:grab;user-select:none;transform-origin:50% 115%;will-change:transform;
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.swipe-card:active{cursor:grabbing;}
+.swipe-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.swipe-card.cat-cleaning::after{background:var(--cleaning);}
+.swipe-card.cat-garden::after{background:var(--garden);}
+.swipe-card.cat-moving::after{background:var(--moving);}
+.swipe-card.cat-repairs::after{background:var(--repairs);}
+.swipe-card.cat-study::after{background:var(--study);}
+.swipe-card.cat-other::after{background:var(--other);}
+
+/* Swipe stamp overlays */
+.stamp{
+  position:absolute;top:22px;border:3px solid;border-radius:8px;padding:6px 14px;
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:2px;
+  opacity:0;pointer-events:none;text-transform:uppercase;
+}
+.stamp-like{right:18px;color:var(--like);border-color:var(--like);transform:rotate(-15deg);}
+.stamp-nope{left:18px;color:var(--nope);border-color:var(--nope);transform:rotate(15deg);}
+
+/* Categorie badge */
+.scard-cat{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.6px;padding:4px 10px;border-radius:20px;
+  margin-bottom:12px;align-self:flex-start;
+}
+.cc-cleaning{background:var(--cleaning-dim);color:var(--cleaning);}
+.cc-garden{background:var(--garden-dim);color:var(--garden);}
+.cc-moving{background:var(--moving-dim);color:var(--moving);}
+.cc-repairs{background:var(--repairs-dim);color:var(--repairs);}
+.cc-study{background:var(--study-dim);color:var(--study);}
+.cc-other{background:var(--other-dim);color:var(--other);}
+
+.scard-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;line-height:1.25;margin-bottom:8px;color:var(--t1);}
+.scard-desc{font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.scard-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.scard-chip{background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--t2);display:flex;align-items:center;gap:4px;}
+.scard-pay-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,rgba(37,99,235,0.06),rgba(37,99,235,0.02));
+  border:1px solid rgba(37,99,235,0.10);border-radius:12px;padding:12px 16px;margin-bottom:14px;
+}
+.pay-big{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--accent);}
+.pay-sub{font-size:11px;color:var(--t3);}
+.pay-total{text-align:right;}
+.pay-total-n{font-size:16px;font-weight:600;color:var(--t1);}
+.pay-total-l{font-size:11px;color:var(--t3);}
+.scard-poster{display:flex;align-items:center;gap:10px;border-top:1px solid var(--border);padding-top:12px;}
+.poster-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;}
+.poster-name{font-size:13px;font-weight:600;color:var(--t1);}
+.poster-loc{font-size:11px;color:var(--t3);margin-top:1px;}
+.poster-stars{margin-left:auto;font-size:12px;color:var(--amber);}
+.behind1{transform:scale(0.96) translateY(10px);z-index:1;opacity:0.75;pointer-events:none;transition:transform 0.3s ease;}
+.behind2{transform:scale(0.92) translateY(20px);z-index:0;opacity:0.3;pointer-events:none;transition:transform 0.3s ease;}
+.top-card{z-index:2;}
+
+/* Actieknoppen onder deck */
+.swipe-actions{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 20px 12px;flex-shrink:0;}
+.act-btn{border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all 0.2s;font-size:22px;}
+.act-nope{width:58px;height:58px;background:#FEE2E2;color:var(--nope);box-shadow:0 4px 12px rgba(220,38,38,0.15);}
+.act-nope:active{background:#FECACA;transform:scale(0.92);}
+.act-like{width:68px;height:68px;background:#DCFCE7;color:var(--like);box-shadow:0 4px 16px rgba(22,163,74,0.20);}
+.act-like:active{background:#BBF7D0;transform:scale(0.92);}
+.act-info{width:46px;height:46px;background:var(--s2);color:var(--t2);font-size:16px;box-shadow:0 2px 8px rgba(30,60,140,0.08);}
+.act-info:active{background:var(--s3);transform:scale(0.94);}
+
+/* Swipe limiet banner */
+.limit-card{
+  margin:0 20px;padding:16px;border-radius:var(--r);
+  background:linear-gradient(135deg,rgba(124,58,237,0.07),rgba(217,119,6,0.05));
+  border:1px solid rgba(124,58,237,0.15);display:flex;gap:12px;align-items:center;cursor:pointer;flex-shrink:0;
+}
+.limit-icon{font-size:28px;flex-shrink:0;}
+.limit-text-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--t1);}
+.limit-text-sub{font-size:12px;color:var(--t2);margin-top:2px;}
+.limit-arr{color:var(--t3);font-size:18px;margin-left:auto;}
+
+/* Leeg deck */
+.deck-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:420px;gap:12px;text-align:center;padding:2rem;}
+.deck-empty .ei{font-size:48px;opacity:0.3;}
+.deck-empty h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);}
+.deck-empty p{font-size:13px;color:var(--t2);}
+
+/* ════════════════════════════
+   CSS: BLADEREN (Browse)
+════════════════════════════ */
+.browse-grid{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px;}
+.bcard{
+  background:#FFFFFF;border:1px solid var(--border);box-shadow:0 2px 8px rgba(30,60,140,0.06);
+  border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:all 0.18s;
+  position:relative;overflow:hidden;border-left:3px solid transparent;
+}
+.bcard.cat-cleaning{border-left-color:var(--cleaning);}
+.bcard.cat-garden{border-left-color:var(--garden);}
+.bcard.cat-moving{border-left-color:var(--moving);}
+.bcard.cat-repairs{border-left-color:var(--repairs);}
+.bcard.cat-study{border-left-color:var(--study);}
+.bcard.cat-other{border-left-color:var(--other);}
+.bcard:active{background:var(--s1);transform:scale(0.99);}
+.bcard-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.bcard-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1);flex:1;line-height:1.3;}
+.bcard-pay{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--accent);flex-shrink:0;}
+.bcard-desc{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.bcard-footer{display:flex;gap:10px;font-size:11px;color:var(--t3);align-items:center;}
+.bcard-footer span{display:flex;align-items:center;gap:3px;}
+.applied-tag{margin-left:auto;background:var(--green-dim);color:var(--green);padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;}
+
+/* ════════════════════════════
+   CSS: BERICHTEN / CHAT
+════════════════════════════ */
+.conv-list{display:flex;flex-direction:column;flex:1;}
+.conv-row{
+  display:flex;align-items:center;gap:12px;padding:14px 20px;cursor:pointer;
+  transition:background 0.15s;border-bottom:1px solid var(--border);background:#fff;
+}
+.conv-row:active{background:var(--s1);}
+.c-av{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;position:relative;}
+.online-ring{position:absolute;bottom:1px;right:1px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--bg);}
+.c-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--t1);}
+.c-preview{font-size:12px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;}
+.c-time{font-size:11px;color:var(--t3);margin-left:auto;flex-shrink:0;}
+.unread-badge{width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* Chat scherm */
+.chat-overlay{
+  position:absolute;inset:0;background:#FFFFFF;display:flex;flex-direction:column;z-index:50;
+  transform:translateX(100%);transition:transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.chat-overlay.open{transform:translateX(0);}
+.chat-header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);flex-shrink:0;background:#fff;}
+.chat-back{background:var(--s2);border:1px solid var(--border);color:var(--t1);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.chat-h-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+.chat-h-status{font-size:12px;color:var(--green);}
+.chat-job-tag{background:var(--s2);padding:6px 16px;font-size:12px;color:var(--t2);flex-shrink:0;border-bottom:1px solid var(--border);}
+.msgs-area{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none;}
+.msgs-area::-webkit-scrollbar{display:none;}
+.msg-row{display:flex;flex-direction:column;}
+.msg-row.me{align-items:flex-end;}
+.msg-row.them{align-items:flex-start;}
+.bubble{padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.55;max-width:80%;}
+.msg-row.me .bubble{background:var(--accent);color:#fff;border-bottom-right-radius:4px;}
+.msg-row.them .bubble{background:var(--s2);color:var(--t1);border-bottom-left-radius:4px;}
+.msg-time{font-size:10px;color:var(--t3);margin-top:4px;padding:0 4px;}
+.chat-input-bar{display:flex;gap:10px;align-items:flex-end;padding:12px 16px;border-top:1px solid var(--border);flex-shrink:0;}
+.chat-field{flex:1;background:var(--s1);border:1.5px solid var(--border2);border-radius:20px;padding:10px 14px;font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--t1);outline:none;resize:none;min-height:40px;max-height:100px;}
+.chat-send{width:40px;height:40px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+
+/* ════════════════════════════
+   CSS: KLUS PLAATSEN
+════════════════════════════ */
+.post-plans{display:flex;flex-direction:column;gap:10px;padding:0 20px 20px;}
+.plan-card{
+  border-radius:var(--r);padding:18px 16px;cursor:pointer;border:1.5px solid var(--border2);
+  transition:all 0.2s;position:relative;display:flex;align-items:center;gap:14px;
+  background:#fff;box-shadow:0 2px 8px rgba(30,60,140,0.06);
+}
+.plan-card.selected{border-color:var(--accent);background:rgba(37,99,235,0.05);}
+.plan-card.popular{border-color:var(--purple);}
+.plan-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.plan-card.selected .plan-radio{border-color:var(--accent);background:var(--accent);}
+.plan-radio-dot{width:8px;height:8px;border-radius:50%;background:#000;display:none;}
+.plan-card.selected .plan-radio-dot{display:block;}
+.plan-info{flex:1;}
+.plan-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1);}
+.plan-desc{font-size:12px;color:var(--t2);margin-top:2px;}
+.plan-price{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--accent);flex-shrink:0;}
+.popular-tag{position:absolute;top:-1px;right:14px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:0 0 8px 8px;letter-spacing:0.4px;text-transform:uppercase;}
+.form-wrap{padding:0 20px 20px;display:flex;flex-direction:column;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:6px;}
+.fg label{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:0.6px;}
+.fg input,.fg textarea,.fg select{
+  background:#fff;border:1.5px solid var(--border2);border-radius:var(--r);padding:12px 14px;
+  font-family:'Instrument Sans',sans-serif;font-size:15px;color:var(--t1);outline:none;transition:border-color 0.2s;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--accent);}
+.fg textarea{min-height:90px;resize:none;line-height:1.6;}
+.fg select{-webkit-appearance:none;cursor:pointer;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* ════════════════════════════
+   CSS: PROFIEL
+════════════════════════════ */
+.profile-wrap{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px;}
+.profile-hero{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;
+  display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 12px rgba(30,60,140,0.07);cursor:pointer;
+}
+.p-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;flex-shrink:0;border:2px solid rgba(37,99,235,0.2);}
+.p-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--t1);}
+.p-role{font-size:13px;color:var(--t2);margin-top:3px;}
+.p-stars{color:var(--amber);font-size:13px;margin-top:5px;}
+.sub-card{border-radius:var(--r-lg);padding:20px;background:linear-gradient(135deg,rgba(37,99,235,0.07),rgba(37,99,235,0.02));border:1px solid rgba(37,99,235,0.15);}
+.sub-plan-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--accent);}
+.sub-desc{font-size:13px;color:var(--t2);margin-top:4px;}
+.sub-bar{margin-top:12px;height:6px;background:var(--s3);border-radius:3px;overflow:hidden;}
+.sub-fill{height:100%;background:linear-gradient(90deg,var(--accent),#60A5FA);border-radius:3px;transition:width 0.5s ease;}
+.sub-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-top:5px;}
+.upgrade-btn{margin-top:14px;width:100%;background:var(--accent);color:#fff;border:none;padding:12px;border-radius:var(--r);font-family:'Syne',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all 0.2s;}
+.upgrade-btn:active{background:var(--accent2);}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.stat-box{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px;text-align:center;box-shadow:0 2px 6px rgba(30,60,140,0.05);}
+.stat-n{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--t1);}
+.stat-l{font-size:11px;color:var(--t3);margin-top:2px;}
+.section-head{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:0.8px;padding:16px 20px 8px;flex-shrink:0;}
+
+/* ════════════════════════════
+   CSS: ABONNEMENTEN MODAL
+════════════════════════════ */
+.modal-overlay{position:absolute;inset:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(12px);z-index:80;display:none;align-items:flex-end;}
+.modal-overlay.open{display:flex;}
+.modal-sheet{
+  width:100%;background:#fff;border-radius:28px 28px 0 0;border-top:1px solid var(--border2);
+  padding:0 24px 32px;animation:slideUp 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+  max-height:90%;overflow-y:auto;scrollbar-width:none;
+}
+.modal-sheet::-webkit-scrollbar{display:none;}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.modal-handle{width:36px;height:4px;border-radius:2px;background:var(--s3);margin:12px auto 20px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--t1);margin-bottom:6px;}
+.modal-sub{font-size:14px;color:var(--t2);line-height:1.6;margin-bottom:24px;}
+.sub-plans{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.sub-plan{border-radius:var(--r);padding:18px 16px;border:1.5px solid var(--border2);cursor:pointer;transition:all 0.2s;position:relative;background:#fff;box-shadow:0 1px 6px rgba(30,60,140,0.06);}
+.sub-plan.active{border-color:var(--accent);background:rgba(37,99,235,0.05);}
+.sub-plan.featured{border-color:var(--purple);}
+.sub-plan-top{display:flex;align-items:center;justify-content:space-between;}
+.sp-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1);}
+.sp-price{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;}
+.sp-swipes{font-size:13px;color:var(--t2);margin-top:4px;}
+.sp-tag{position:absolute;top:-1px;right:14px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:0 0 8px 8px;letter-spacing:0.4px;text-transform:uppercase;}
+.sp-tag.purple{background:var(--purple);color:#fff;}
+.sp-tag.amber{background:var(--amber);color:#000;}
+.confirm-btn{width:100%;background:var(--accent);color:#fff;border:none;padding:15px;border-radius:var(--r);font-family:'Syne',sans-serif;font-size:16px;font-weight:800;cursor:pointer;margin-bottom:12px;}
+.cancel-link{display:block;text-align:center;font-size:13px;color:var(--t2);cursor:pointer;padding:4px;}
+
+/* ════════════════════════════
+   CSS: BETALING MODAL
+════════════════════════════ */
+.pay-feat{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.pay-feat-row{display:flex;gap:10px;align-items:flex-start;}
+.pay-feat-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+.pay-feat-text{font-size:14px;color:var(--t1);line-height:1.5;}
+.pay-feat-text b{font-weight:600;}
+.pay-methods{display:flex;gap:8px;margin-bottom:16px;}
+.pay-method{flex:1;border:1.5px solid var(--border2);border-radius:var(--r);padding:12px;text-align:center;cursor:pointer;font-size:12px;font-weight:600;color:var(--t2);transition:all 0.2s;background:#fff;}
+.pay-method.on{border-color:var(--accent);color:var(--accent);}
+.pay-method .icon{font-size:20px;display:block;margin-bottom:4px;}
+.pay-summary{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.pay-summary-l{font-size:14px;color:var(--t2);}
+.pay-summary-r{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--accent);}
+
+/* ════════════════════════════
+   CSS: MATCH POPUP
+════════════════════════════ */
+.match-popup{
+  position:absolute;inset:0;background:rgba(15,23,42,0.92);backdrop-filter:blur(12px);
+  z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+}
+.match-popup.show{display:flex;}
+.match-anim{font-size:64px;margin-bottom:20px;animation:pulse 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes pulse{from{transform:scale(0);}to{transform:scale(1);}}
+.match-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:8px;color:#fff;}
+.match-title em{color:var(--accent);font-style:normal;}
+.match-desc{font-size:15px;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:32px;max-width:260px;}
+.match-ctas{display:flex;flex-direction:column;gap:10px;width:100%;max-width:260px;}
+.match-cta-1{background:var(--accent);color:#fff;border:none;padding:15px;border-radius:var(--r);font-family:'Syne',sans-serif;font-size:15px;font-weight:800;cursor:pointer;}
+.match-cta-2{background:rgba(255,255,255,0.08);color:#cbd5e1;border:1px solid rgba(255,255,255,0.12);padding:13px;border-radius:var(--r);font-size:14px;cursor:pointer;font-family:'Instrument Sans',sans-serif;}
+
+/* ════════════════════════════
+   CSS: TOAST MELDING
+════════════════════════════ */
+.toast{
+  position:absolute;bottom:84px;left:50%;transform:translateX(-50%) translateY(10px);
+  background:var(--t1);border:1px solid rgba(30,60,140,0.1);box-shadow:0 8px 24px rgba(30,60,140,0.14);
+  padding:10px 18px;border-radius:var(--r);font-size:13px;color:#fff;
+  opacity:0;transition:all 0.28s;z-index:100;white-space:nowrap;pointer-events:none;max-width:85%;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ════════════════════════════
+   CSS: ALGEMENE KNOPPEN
+════════════════════════════ */
+.btn-full{width:100%;background:var(--accent);color:#fff;border:none;padding:15px;border-radius:var(--r);font-family:'Syne',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:all 0.2s;}
+.btn-full:active{background:var(--accent2);}
+.btn-ghost{width:100%;background:var(--s1);color:var(--t1);border:1.5px solid var(--border2);padding:14px;border-radius:var(--r);font-family:'Syne',sans-serif;font-size:15px;font-weight:600;cursor:pointer;}
+.divider{height:1px;background:var(--border);margin:0 20px;}
+
+/* ════════════════════════════
+   CSS: FILTER PANEEL
+════════════════════════════ */
+.filter-bar{display:flex;align-items:center;gap:8px;padding:0 16px 12px;flex-shrink:0;}
+.filter-open-btn{
+  display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--border2);
+  border-radius:20px;padding:8px 14px;font-family:'Instrument Sans',sans-serif;
+  font-size:13px;font-weight:600;color:var(--t2);cursor:pointer;transition:all 0.18s;flex-shrink:0;
+}
+.filter-open-btn.has-filters{background:var(--accent);color:#fff;border-color:var(--accent);}
+.filter-open-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;flex-shrink:0;}
+.filter-active-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;}
+.filter-active-chips::-webkit-scrollbar{display:none;}
+.f-active-chip{background:var(--accent);color:#fff;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:5px;flex-shrink:0;cursor:pointer;}
+.f-active-chip-x{opacity:0.7;font-size:13px;line-height:1;}
+.filter-overlay{position:absolute;inset:0;background:rgba(15,23,42,0.45);backdrop-filter:blur(8px);z-index:70;display:none;align-items:flex-end;}
+.filter-overlay.open{display:flex;}
+.filter-sheet{width:100%;background:#fff;border-radius:28px 28px 0 0;border-top:1px solid var(--border);max-height:88%;overflow-y:auto;scrollbar-width:none;animation:slideUp 0.32s cubic-bezier(0.25,0.46,0.45,0.94);padding-bottom:24px;}
+.filter-sheet::-webkit-scrollbar{display:none;}
+.fs-handle{width:36px;height:4px;border-radius:2px;background:var(--s3);margin:12px auto 0;}
+.fs-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0;margin-bottom:4px;}
+.fs-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--t1);}
+.fs-reset{font-size:13px;color:var(--accent);cursor:pointer;font-weight:600;}
+.fs-section{padding:16px 20px 0;}
+.fs-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--t3);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.fs-label span{font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--accent);}
+.fs-cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.fs-cat-btn{border:1.5px solid var(--border2);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;font-size:12px;font-weight:600;color:var(--t2);transition:all 0.18s;background:#fff;font-family:'Instrument Sans',sans-serif;}
+.fs-cat-btn.on{color:#fff;border-color:transparent;}
+.fs-cat-btn.on.cat-cleaning{background:var(--cleaning);}
+.fs-cat-btn.on.cat-garden{background:var(--garden);}
+.fs-cat-btn.on.cat-moving{background:var(--moving);}
+.fs-cat-btn.on.cat-repairs{background:var(--repairs);}
+.fs-cat-btn.on.cat-study{background:var(--study);}
+.fs-cat-btn.on.cat-other{background:var(--other);}
+.fs-slider-wrap{padding:4px 0 2px;}
+.fs-slider{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--s3);outline:none;cursor:pointer;}
+.fs-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 2px 8px rgba(37,99,235,0.3);border:3px solid #fff;}
+.fs-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid #fff;}
+.fs-range-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-top:5px;}
+.fs-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);}
+.fs-toggle-row:last-child{border-bottom:none;}
+.fs-toggle-info{flex:1;}
+.fs-toggle-title{font-size:14px;font-weight:600;color:var(--t1);}
+.fs-toggle-sub{font-size:12px;color:var(--t3);margin-top:2px;}
+.fs-toggle{width:44px;height:26px;border-radius:13px;background:var(--s3);cursor:pointer;position:relative;transition:background 0.22s;border:none;flex-shrink:0;}
+.fs-toggle.on{background:var(--accent);}
+.fs-toggle::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform 0.22s;box-shadow:0 1px 4px rgba(0,0,0,0.15);}
+.fs-toggle.on::after{transform:translateX(18px);}
+.fs-sort-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.fs-sort-btn{border:1.5px solid var(--border2);border-radius:10px;padding:10px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:var(--t2);transition:all 0.18s;background:#fff;font-family:'Instrument Sans',sans-serif;}
+.fs-sort-btn.on{background:var(--s1);border-color:var(--accent);color:var(--accent);}
+.fs-apply{margin:20px 20px 0;width:calc(100% - 40px);background:var(--accent);color:#fff;border:none;padding:15px;border-radius:var(--r);font-family:'Syne',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:all 0.2s;}
+.fs-apply:active{background:var(--accent2);}
+
+/* ════════════════════════════
+   CSS: PROFIEL DETAIL OVERLAY
+════════════════════════════ */
+.profile-overlay{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:60;transform:translateY(100%);transition:transform 0.38s cubic-bezier(0.25,0.46,0.45,0.94);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;}
+.profile-overlay::-webkit-scrollbar{display:none;}
+.profile-overlay.open{transform:translateY(0);}
+.pd-banner{position:relative;background:linear-gradient(160deg,#1E3A8A 0%,#1D4ED8 50%,#3B82F6 100%);padding:20px 20px 0;flex-shrink:0;}
+.pd-back{background:rgba(255,255,255,0.20);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:20px;flex-shrink:0;}
+.pd-av-wrap{display:flex;flex-direction:column;align-items:center;padding-bottom:0;}
+.pd-av-ring{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--study));padding:3px;margin-bottom:14px;box-shadow:0 0 32px rgba(59,130,246,0.3);}
+.pd-av-inner{width:100%;height:100%;border-radius:50%;background:#1E3A8A;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#93C5FD;}
+.pd-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;text-align:center;}
+.pd-role{font-size:13px;color:rgba(255,255,255,0.75);text-align:center;margin-top:4px;}
+.pd-rating-row{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;}
+.pd-stars{color:var(--amber);font-size:16px;letter-spacing:1px;}
+.pd-rating-n{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;}
+.pd-rating-ct{font-size:13px;color:rgba(255,255,255,0.7);}
+.pd-tabs{display:flex;border-bottom:1px solid var(--border);margin-top:20px;flex-shrink:0;position:sticky;top:0;background:#fff;z-index:5;}
+.pd-tab{flex:1;padding:12px 0;text-align:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--t3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;}
+.pd-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.pd-tab-content{display:none;padding:20px;flex-direction:column;gap:14px;}
+.pd-tab-content.active{display:flex;}
+.pd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.pd-stat{background:#fff;border:1px solid var(--border);box-shadow:0 2px 8px rgba(30,60,140,0.06);border-radius:var(--r);padding:14px 8px;text-align:center;}
+.pd-stat-n{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;}
+.pd-stat-l{font-size:10px;color:var(--t3);margin-top:3px;line-height:1.3;}
+.pd-info-card{background:#fff;border:1px solid var(--border);box-shadow:0 2px 8px rgba(30,60,140,0.05);border-radius:var(--r);overflow:hidden;}
+.pd-info-row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--border);}
+.pd-info-row:last-child{border-bottom:none;}
+.pd-info-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.pd-info-label{font-size:11px;color:var(--t3);margin-bottom:1px;}
+.pd-info-value{font-size:14px;font-weight:600;color:var(--t1);}
+.pd-skills{display:flex;flex-wrap:wrap;gap:8px;}
+.pd-skill{background:#fff;border:1.5px solid var(--border2);border-radius:20px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--t1);}
+.pd-bio{background:var(--s1);border:1px solid var(--border);box-shadow:0 1px 4px rgba(30,60,140,0.04);border-radius:var(--r);padding:16px;font-size:14px;color:var(--t2);line-height:1.7;}
+.pd-review{background:#fff;border:1px solid var(--border);box-shadow:0 2px 8px rgba(30,60,140,0.05);border-radius:var(--r);padding:16px;}
+.pd-review-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.pd-review-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;}
+.pd-review-name{font-size:14px;font-weight:700;color:var(--t1);}
+.pd-review-job{font-size:12px;color:var(--t3);margin-top:1px;}
+.pd-review-stars{color:var(--amber);font-size:13px;margin-left:auto;}
+.pd-review-text{font-size:13px;color:var(--t2);line-height:1.65;}
+.pd-job-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);box-shadow:0 2px 6px rgba(30,60,140,0.05);border-radius:var(--r);padding:13px 14px;}
+.pd-job-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.pd-job-title{font-size:14px;font-weight:600;color:var(--t1);}
+.pd-job-meta{font-size:12px;color:var(--t3);margin-top:2px;}
+.pd-job-pay{margin-left:auto;font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--garden);flex-shrink:0;}
+.pd-rating-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.pd-rb-label{font-size:12px;color:var(--t2);width:12px;text-align:right;flex-shrink:0;}
+.pd-rb-track{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden;}
+.pd-rb-fill{height:100%;border-radius:3px;background:var(--amber);}
+.pd-rb-count{font-size:12px;color:var(--t3);width:20px;text-align:right;flex-shrink:0;}
+</style>
+</head>
+
+<!-- ═══════════════════════════════════════════
+     HTML BODY — STRUCTUUR
+═══════════════════════════════════════════ -->
+<body>
+<div class="phone-shell">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="notch"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+    <span>●●● 5G</span>
+  </div>
+
+  <div class="app-body">
+
+    <!-- HTML: SPLASH / ONBOARDING PAGINA -->
+    <div id="page-splash" class="page active">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;">
+        <div class="splash-logo">Klusjes<span>Toppers</span></div>
+        <div class="splash-tag">Waar huiseigenaren studenten vinden</div>
+        <div style="font-size:64px;margin:28px 0;animation:float 3s ease-in-out infinite;">🤝</div>
+        <div class="splash-h">Klussen vinden.<br><span>Echt geld verdienen.</span></div>
+        <div class="splash-p">Flexibele klussen voor studenten, betrouwbare hulp voor huiseigenaren — van schoonmaak tot bijles.</div>
+      </div>
+      <div style="padding:0 24px 32px;display:flex;flex-direction:column;gap:10px;">
+        <div class="role-cards">
+          <!-- Student → gaat naar swipe pagina -->
+          <button class="role-card" onclick="goApp('student')">
+            <span class="role-emoji">🎓</span>
+            <div><div class="role-title">Ik ben Student</div><div class="role-desc">Bekijk en reageer op klussen bij jou in de buurt</div></div>
+            <span style="color:var(--t3);font-size:18px;margin-left:auto;">›</span>
+          </button>
+          <!-- Huiseigenaar → gaat naar klus plaatsen pagina -->
+          <button class="role-card" onclick="goApp('homeowner')">
+            <span class="role-emoji">🏠</span>
+            <div><div class="role-title">Ik ben Huiseigenaar</div><div class="role-desc">Plaats een klus en vind snel hulp</div></div>
+            <span style="color:var(--t3);font-size:18px;margin-left:auto;">›</span>
+          </button>
+        </div>
+        <div class="skip-link" onclick="goApp('student')">Verder zonder account →</div>
+      </div>
+    </div>
+
+    <!-- HTML: SWIPEN PAGINA -->
+    <div id="page-swipe" class="page">
+      <div class="swipe-topbar">
+        <div class="swipe-logo">Klusjes<span>Toppers</span></div>
+        <div class="swipe-counter" onclick="openSubModal()">
+          <span class="swipe-counter-icon">⚡</span>
+          <span class="swipe-counter-num" id="swipeCountDisplay">5</span>
+          <span class="swipe-counter-label">over</span>
+        </div>
+      </div>
+      <div class="filter-scroll" id="swipeFilters">
+        <button class="chip on" onclick="setSwipeFilter('all',this)">Alles</button>
+        <button class="chip" onclick="setSwipeFilter('cleaning',this)">Schoonmaak</button>
+        <button class="chip" onclick="setSwipeFilter('garden',this)">Tuin</button>
+        <button class="chip" onclick="setSwipeFilter('moving',this)">Verhuizen</button>
+        <button class="chip" onclick="setSwipeFilter('repairs',this)">Reparaties</button>
+        <button class="chip" onclick="setSwipeFilter('study',this)">Bijles</button>
+        <button class="chip" onclick="setSwipeFilter('other',this)">Overig</button>
+      </div>
+      <div class="deck-wrap">
+        <div class="deck-area" id="deckArea"></div>
+      </div>
+      <div class="limit-card" id="limitBanner" onclick="openSubModal()" style="display:none;margin-bottom:8px;">
+        <div class="limit-icon">⚡</div>
+        <div><div class="limit-text-title">Bijna geen swipes meer</div><div class="limit-text-sub">Upgrade voor meer — vanaf $3/maand</div></div>
+        <div class="limit-arr">›</div>
+      </div>
+      <div class="swipe-actions">
+        <button class="act-btn act-nope" onclick="doSwipe('left')">✕</button>
+        <button class="act-btn act-info" onclick="openSubModal()">⚡</button>
+        <button class="act-btn act-like" onclick="doSwipe('right')">♥</button>
+      </div>
+    </div>
+
+    <!-- HTML: BLADEREN PAGINA (met filters) -->
+    <div id="page-browse" class="page">
+      <div class="topbar">
+        <div><div class="topbar-title">Alle Klussen</div><div class="topbar-sub" id="browseCount">Alle advertenties</div></div>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-open-btn" id="filterOpenBtn" onclick="openFilterSheet()">
+          <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="12" y1="18" x2="12" y2="18" stroke-linecap="round"/></svg>
+          Filteren
+        </button>
+        <div class="filter-active-chips" id="activeChips"></div>
+      </div>
+      <div class="browse-grid" id="browseGrid"></div>
+
+      <!-- Filter sheet overlay -->
+      <div class="filter-overlay" id="filterOverlay" onclick="filterOverlayClick(event)">
+        <div class="filter-sheet">
+          <div class="fs-handle"></div>
+          <div class="fs-header">
+            <div class="fs-title">Filters</div>
+            <div class="fs-reset" onclick="resetFilters()">Alles wissen</div>
+          </div>
+          <div class="fs-section">
+            <div class="fs-label">Categorie</div>
+            <div class="fs-cat-grid">
+              <button class="fs-cat-btn cat-cleaning" data-cat="cleaning" onclick="toggleCat(this)">Schoonmaak</button>
+              <button class="fs-cat-btn cat-garden"   data-cat="garden"   onclick="toggleCat(this)">Tuin</button>
+              <button class="fs-cat-btn cat-moving"   data-cat="moving"   onclick="toggleCat(this)">Verhuizen</button>
+              <button class="fs-cat-btn cat-repairs"  data-cat="repairs"  onclick="toggleCat(this)">Reparaties</button>
+              <button class="fs-cat-btn cat-study"    data-cat="study"    onclick="toggleCat(this)">Bijles</button>
+              <button class="fs-cat-btn cat-other"    data-cat="other"    onclick="toggleCat(this)">Overig</button>
+            </div>
+          </div>
+          <div class="fs-section">
+            <div class="fs-label">Maximale afstand <span id="distLabel">25 km</span></div>
+            <div class="fs-slider-wrap">
+              <input class="fs-slider" id="distSlider" type="range" min="1" max="50" value="25" oninput="updateSliderLabel('distSlider','distLabel',v=>v+' km')">
+              <div class="fs-range-labels"><span>1 km</span><span>50 km</span></div>
+            </div>
+          </div>
+          <div class="fs-section">
+            <div class="fs-label">Min. uurtarief <span id="payLabel">€10/uur</span></div>
+            <div class="fs-slider-wrap">
+              <input class="fs-slider" id="paySlider" type="range" min="10" max="40" value="10" oninput="updateSliderLabel('paySlider','payLabel',v=>'€'+v+'/uur')">
+              <div class="fs-range-labels"><span>€10</span><span>€40+</span></div>
+            </div>
+          </div>
+          <div class="fs-section">
+            <div class="fs-label">Min. aantal uren <span id="hoursLabel">1 uur</span></div>
+            <div class="fs-slider-wrap">
+              <input class="fs-slider" id="hoursSlider" type="range" min="1" max="8" value="1" oninput="updateSliderLabel('hoursSlider','hoursLabel',v=>v+' uur')">
+              <div class="fs-range-labels"><span>1 uur</span><span>8+ uur</span></div>
+            </div>
+          </div>
+          <div class="fs-section">
+            <div class="fs-label">Min. beoordelingsscore <span id="ratingLabel">Alle</span></div>
+            <div class="fs-slider-wrap">
+              <input class="fs-slider" id="ratingSlider" type="range" min="0" max="4" step="1" value="0" oninput="updateRatingLabel()">
+              <div class="fs-range-labels"><span>Alle</span><span>★ 4.5+</span></div>
+            </div>
+          </div>
+          <div class="fs-section">
+            <div class="fs-label">Sorteren op</div>
+            <div class="fs-sort-grid">
+              <button class="fs-sort-btn on" data-sort="recent"   onclick="selectSort(this)">Nieuwste eerst</button>
+              <button class="fs-sort-btn"    data-sort="pay-desc" onclick="selectSort(this)">Hoogste tarief</button>
+              <button class="fs-sort-btn"    data-sort="pay-asc"  onclick="selectSort(this)">Laagste tarief</button>
+              <button class="fs-sort-btn"    data-sort="hours"    onclick="selectSort(this)">Meeste uren</button>
+            </div>
+          </div>
+          <div class="fs-section">
+            <div class="fs-label">Extra opties</div>
+            <div>
+              <div class="fs-toggle-row">
+                <div class="fs-toggle-info"><div class="fs-toggle-title">Alleen doorlopende klussen</div><div class="fs-toggle-sub">Wekelijks terugkerende opdrachten</div></div>
+                <button class="fs-toggle" id="tog-recurring" onclick="this.classList.toggle('on');applyFilters()"></button>
+              </div>
+              <div class="fs-toggle-row">
+                <div class="fs-toggle-info"><div class="fs-toggle-title">Spullen beschikbaar</div><div class="fs-toggle-sub">Materiaal en tools worden geleverd</div></div>
+                <button class="fs-toggle" id="tog-supplies" onclick="this.classList.toggle('on');applyFilters()"></button>
+              </div>
+              <div class="fs-toggle-row">
+                <div class="fs-toggle-info"><div class="fs-toggle-title">Flexibele datum</div><div class="fs-toggle-sub">Datum nog in overleg te bepalen</div></div>
+                <button class="fs-toggle" id="tog-flexible" onclick="this.classList.toggle('on');applyFilters()"></button>
+              </div>
+              <div class="fs-toggle-row">
+                <div class="fs-toggle-info"><div class="fs-toggle-title">Nog niet gereageerd</div><div class="fs-toggle-sub">Verberg klussen waarop je al reageert</div></div>
+                <button class="fs-toggle on" id="tog-unseen" onclick="this.classList.toggle('on');applyFilters()"></button>
+              </div>
+            </div>
+          </div>
+          <button class="fs-apply" onclick="applyFilters();closeFilterSheet()">Resultaten tonen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML: BERICHTEN PAGINA -->
+    <div id="page-messages" class="page">
+      <div class="topbar">
+        <div><div class="topbar-title">Berichten</div><div class="topbar-sub" id="msgSubtitle">Jouw gesprekken</div></div>
+      </div>
+      <div class="conv-list" id="convList"></div>
+      <!-- Chat scherm (schuift over berichten) -->
+      <div class="chat-overlay" id="chatOverlay">
+        <div class="chat-header">
+          <button class="chat-back" onclick="closeChat()">←</button>
+          <div class="c-av" id="chatAv" style="width:38px;height:38px;font-size:12px;font-family:Syne,sans-serif;font-weight:700;"></div>
+          <div style="flex:1;"><div class="chat-h-name" id="chatHName"></div><div class="chat-h-status">Online</div></div>
+        </div>
+        <div class="chat-job-tag" id="chatJobTag"></div>
+        <div class="msgs-area" id="msgsArea"></div>
+        <div class="chat-input-bar">
+          <div class="chat-field" id="chatField" contenteditable="true" onkeydown="chatKey(event)" style="line-height:1.4;"></div>
+          <button class="chat-send" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML: KLUS PLAATSEN PAGINA -->
+    <div id="page-post" class="page">
+      <div class="topbar">
+        <div><div class="topbar-title">Klus Plaatsen</div><div class="topbar-sub">Kies jouw advertentiepakket</div></div>
+      </div>
+      <div class="section-head">Advertentiepakket</div>
+      <div class="post-plans" id="postPlans">
+        <div class="plan-card selected" data-price="2.99" data-plan="basic" onclick="selectPostPlan(this)">
+          <div class="plan-radio"><div class="plan-radio-dot"></div></div>
+          <div class="plan-info"><div class="plan-name">Basis Advertentie</div><div class="plan-desc">Zichtbaar 7 dagen · Max. 5 aanmeldingen</div></div>
+          <div class="plan-price">$2.99</div>
+        </div>
+        <div class="plan-card popular" data-price="5.99" data-plan="featured" onclick="selectPostPlan(this)">
+          <div class="popular-tag" style="background:var(--purple);color:#fff;">Populair</div>
+          <div class="plan-radio"><div class="plan-radio-dot"></div></div>
+          <div class="plan-info"><div class="plan-name">Uitgelichte Advertentie</div><div class="plan-desc">Vastgezet 14 dagen · Onbeperkt aanmeldingen · Prioriteit in deck</div></div>
+          <div class="plan-price" style="color:var(--purple);">$5.99</div>
+        </div>
+        <div class="plan-card" data-price="9.99" data-plan="urgent" onclick="selectPostPlan(this)">
+          <div class="plan-radio"><div class="plan-radio-dot"></div></div>
+          <div class="plan-info"><div class="plan-name">Urgente Plaatsing</div><div class="plan-desc">Bovenaan deck 3 dagen · Melding naar studenten in de buurt</div></div>
+          <div class="plan-price" style="color:var(--amber);">$9.99</div>
+        </div>
+      </div>
+      <div class="section-head">Klus Details</div>
+      <div class="form-wrap">
+        <div class="fg">
+          <label>Categorie</label>
+          <select id="fCat">
+            <option value="cleaning">Schoonmaak</option>
+            <option value="garden">Tuin</option>
+            <option value="moving">Verhuizen / Sjouwen</option>
+            <option value="repairs">Reparaties</option>
+            <option value="study">Bijles / Huiswerkbegeleiding</option>
+            <option value="other">Overig / Boodschappen</option>
+          </select>
+        </div>
+        <div class="fg"><label>Klusnaam</label><input id="fTitle" placeholder="bijv. Grondige schoonmaak 2-kamer woning"></div>
+        <div class="fg"><label>Omschrijving</label><textarea id="fDesc" placeholder="Beschrijf de klus, wat wordt geleverd, wanneer..."></textarea></div>
+        <div class="form-row">
+          <div class="fg"><label>Vergoeding (€/uur)</label><input type="number" id="fPay" placeholder="18" min="10"></div>
+          <div class="fg"><label>Uren</label><input type="number" id="fHours" placeholder="3" min="1"></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Datum</label><input type="date" id="fDate"></div>
+          <div class="fg"><label>Woonplaats</label><input id="fLocation" placeholder="bijv. Delft centrum"></div>
+        </div>
+        <div class="fg"><label>Jouw naam</label><input id="fName" placeholder="bijv. Maria van der Berg"></div>
+        <button class="btn-full" onclick="openPaySheet()">Doorgaan naar Betaling →</button>
+      </div>
+    </div>
+
+    <!-- HTML: PROFIEL PAGINA -->
+    <div id="page-profile" class="page">
+      <div class="topbar"><div><div class="topbar-title">Mijn Profiel</div></div></div>
+      <div class="profile-wrap">
+        <!-- Klik op profiel → opent detail overlay -->
+        <div class="profile-hero" onclick="openProfileDetail()">
+          <div class="p-av" style="background:#EFF6FF;color:var(--accent);position:relative;">JK
+            <div style="position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;background:var(--accent);border-radius:50%;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">›</div>
+          </div>
+          <div>
+            <div class="p-name">Jonas Kowalski</div>
+            <div class="p-role">Student · TU Delft, 3e jaar</div>
+            <div class="p-stars">★★★★★ <span style="color:var(--t2);font-size:12px;">4.9 · 14 beoordelingen</span></div>
+            <div style="margin-top:6px;font-size:12px;color:var(--accent);">Bekijk volledig profiel →</div>
+          </div>
+        </div>
+        <div class="sub-card">
+          <div class="sub-plan-name" id="subPlanName">Gratis Abonnement</div>
+          <div class="sub-desc" id="subPlanDesc">5 swipes per maand · Upgrade voor meer</div>
+          <div class="sub-bar"><div class="sub-fill" id="subFill" style="width:0%"></div></div>
+          <div class="sub-bar-label"><span id="subUsed">0 van 5 gebruikt</span><span id="subReset">Reset 1 jul</span></div>
+          <button class="upgrade-btn" onclick="openSubModal()">⚡ Plan Upgraden</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-n" id="pLiked">0</div><div class="stat-l">Geliked</div></div>
+          <div class="stat-box"><div class="stat-n" style="color:var(--accent);" id="pEarned">€198</div><div class="stat-l">Verdiend</div></div>
+          <div class="stat-box"><div class="stat-n" style="color:var(--purple);" id="pJobs">3</div><div class="stat-l">Gedaan</div></div>
+        </div>
+        <div class="section-head" style="padding:4px 0 8px;">Gelikte Klussen</div>
+        <div id="likedList"><div style="font-size:13px;color:var(--t3);padding:4px;">Nog geen gelikte klussen — begin met swipen!</div></div>
+      </div>
+
+      <!-- HTML: PROFIEL DETAIL OVERLAY (tabbladen) -->
+      <div class="profile-overlay" id="profileOverlay">
+        <div class="pd-banner">
+          <button class="pd-back" onclick="closeProfileDetail()">←</button>
+          <div class="pd-av-wrap">
+            <div class="pd-av-ring"><div class="pd-av-inner">JK</div></div>
+            <div class="pd-name">Jonas Kowalski</div>
+            <div class="pd-role">Student · TU Delft, Civiele Techniek · 3e jaar</div>
+            <div class="pd-rating-row">
+              <div class="pd-stars">★★★★★</div>
+              <div class="pd-rating-n">4.9</div>
+              <div class="pd-rating-ct">· 14 beoordelingen</div>
+            </div>
+          </div>
+        </div>
+        <div class="pd-tabs">
+          <button class="pd-tab active" onclick="setPdTab('overzicht',this)">Overzicht</button>
+          <button class="pd-tab" onclick="setPdTab('beoordelingen',this)">Beoordelingen</button>
+          <button class="pd-tab" onclick="setPdTab('klussen',this)">Klussen</button>
+        </div>
+
+        <!-- Tab: Overzicht -->
+        <div class="pd-tab-content active" id="pd-overzicht">
+          <div class="pd-stats">
+            <div class="pd-stat"><div class="pd-stat-n" style="color:var(--garden);">17</div><div class="pd-stat-l">Voltooid</div></div>
+            <div class="pd-stat"><div class="pd-stat-n" style="color:var(--accent);">€634</div><div class="pd-stat-l">Verdiend</div></div>
+            <div class="pd-stat"><div class="pd-stat-n" style="color:var(--amber);">4.9</div><div class="pd-stat-l">Score</div></div>
+            <div class="pd-stat"><div class="pd-stat-n" style="color:var(--study);">98%</div><div class="pd-stat-l">Reactie</div></div>
+          </div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;">Over mij</div>
+          <div class="pd-bio">Betrouwbare en enthousiaste student aan de TU Delft. Ik ben gewend om zelfstandig te werken en communiceer altijd duidelijk. Beschikbaar in weekenden en doordeweeks na 17:00 uur.</div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;">Informatie</div>
+          <div class="pd-info-card">
+            <div class="pd-info-row"><div class="pd-info-icon" style="background:var(--sky-dim);color:var(--sky);">📍</div><div><div class="pd-info-label">Woonplaats</div><div class="pd-info-value">Delft, Zuid-Holland</div></div></div>
+            <div class="pd-info-row"><div class="pd-info-icon" style="background:var(--study-dim);color:var(--study);">🎓</div><div><div class="pd-info-label">Opleiding</div><div class="pd-info-value">Civiele Techniek · TU Delft</div></div></div>
+            <div class="pd-info-row"><div class="pd-info-icon" style="background:var(--garden-dim);color:var(--garden);">✅</div><div><div class="pd-info-label">Lid sinds</div><div class="pd-info-value">Maart 2024 · Geverifieerd</div></div></div>
+            <div class="pd-info-row"><div class="pd-info-icon" style="background:var(--amber-dim);color:var(--amber);">⏰</div><div><div class="pd-info-label">Beschikbaarheid</div><div class="pd-info-value">Weekenden + avonden</div></div></div>
+            <div class="pd-info-row"><div class="pd-info-icon" style="background:var(--moving-dim);color:var(--moving);">🚲</div><div><div class="pd-info-label">Vervoer</div><div class="pd-info-value">Fiets · OV · Brommer</div></div></div>
+          </div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;">Vaardigheden</div>
+          <div class="pd-skills">
+            <span class="pd-skill" style="border-color:var(--cleaning);color:var(--cleaning);">Schoonmaak</span>
+            <span class="pd-skill" style="border-color:var(--garden);color:var(--garden);">Tuin &amp; Groenonderhoud</span>
+            <span class="pd-skill" style="border-color:var(--moving);color:var(--moving);">Verhuizen &amp; Sjouwen</span>
+            <span class="pd-skill" style="border-color:var(--study);color:var(--study);">Wiskunde bijles</span>
+            <span class="pd-skill" style="border-color:var(--repairs);color:var(--repairs);">Montage &amp; Opbouw</span>
+          </div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;">Scoreoverzicht</div>
+          <div class="pd-info-card" style="padding:16px;">
+            <div class="pd-rating-bar-row"><div class="pd-rb-label">5</div><div class="pd-rb-track"><div class="pd-rb-fill" style="width:86%;"></div></div><div class="pd-rb-count">12</div></div>
+            <div class="pd-rating-bar-row"><div class="pd-rb-label">4</div><div class="pd-rb-track"><div class="pd-rb-fill" style="width:14%;background:var(--sky);"></div></div><div class="pd-rb-count">2</div></div>
+            <div class="pd-rating-bar-row"><div class="pd-rb-label">3</div><div class="pd-rb-track"><div class="pd-rb-fill" style="width:0%;"></div></div><div class="pd-rb-count">0</div></div>
+            <div class="pd-rating-bar-row"><div class="pd-rb-label">2</div><div class="pd-rb-track"><div class="pd-rb-fill" style="width:0%;"></div></div><div class="pd-rb-count">0</div></div>
+            <div class="pd-rating-bar-row"><div class="pd-rb-label">1</div><div class="pd-rb-track"><div class="pd-rb-fill" style="width:0%;"></div></div><div class="pd-rb-count">0</div></div>
+          </div>
+          <div style="height:20px;"></div>
+        </div>
+
+        <!-- Tab: Beoordelingen -->
+        <div class="pd-tab-content" id="pd-beoordelingen">
+          <div class="pd-review">
+            <div class="pd-review-header">
+              <div class="pd-review-av" style="background:#0D2010;color:var(--garden);">PS</div>
+              <div><div class="pd-review-name">Pieter Smit</div><div class="pd-review-job">Tuin opknappen · Cromstrijen</div></div>
+              <div style="margin-left:auto;text-align:right;"><div class="pd-review-stars">★★★★★</div><div style="font-size:11px;color:var(--t3);margin-top:2px;">2 weken geleden</div></div>
+            </div>
+            <div class="pd-review-text">Jonas heeft ons tuintje prachtig opgeknapt. Hij werkte snel, netjes en vroeg tussendoor of alles naar wens was. Zeker een aanrader!</div>
+          </div>
+          <div class="pd-review">
+            <div class="pd-review-header">
+              <div class="pd-review-av" style="background:#261C02;color:var(--amber);">SD</div>
+              <div><div class="pd-review-name">Sandra de Vries</div><div class="pd-review-job">Bijles wiskunde · Oud-Beijerland</div></div>
+              <div style="margin-left:auto;text-align:right;"><div class="pd-review-stars">★★★★★</div><div style="font-size:11px;color:var(--t3);margin-top:2px;">1 maand geleden</div></div>
+            </div>
+            <div class="pd-review-text">Mijn dochter begrijpt algebra nu eindelijk! Jonas legt alles heel geduldig uit. We gaan zeker door met de lessen.</div>
+          </div>
+          <div class="pd-review">
+            <div class="pd-review-header">
+              <div class="pd-review-av" style="background:#2A1006;color:var(--moving);">AJ</div>
+              <div><div class="pd-review-name">Anna Jansen</div><div class="pd-review-job">Meubels verplaatsen · Klaaswaal</div></div>
+              <div style="margin-left:auto;text-align:right;"><div class="pd-review-stars">★★★★☆</div><div style="font-size:11px;color:var(--t3);margin-top:2px;">6 weken geleden</div></div>
+            </div>
+            <div class="pd-review-text">Goed geholpen met de verhuizing. Sterk en betrouwbaar. Iets later dan afgesproken, maar heeft het netjes gecompenseerd.</div>
+          </div>
+          <div class="pd-review">
+            <div class="pd-review-header">
+              <div class="pd-review-av" style="background:#0D2233;color:var(--sky);">MV</div>
+              <div><div class="pd-review-name">Maria van den Berg</div><div class="pd-review-job">Grondige schoonmaak · Oud-Beijerland</div></div>
+              <div style="margin-left:auto;text-align:right;"><div class="pd-review-stars">★★★★★</div><div style="font-size:11px;color:var(--t3);margin-top:2px;">2 maanden geleden</div></div>
+            </div>
+            <div class="pd-review-text">Wat een consciëntieuze jongeman. Heeft de woning van voor tot achter schoongemaakt. Absoluut tevreden.</div>
+          </div>
+          <div style="height:20px;"></div>
+        </div>
+
+        <!-- Tab: Klussen -->
+        <div class="pd-tab-content" id="pd-klussen">
+          <div class="pd-job-row"><div class="pd-job-dot" style="background:var(--garden);"></div><div><div class="pd-job-title">Tuin opknappen · Cromstrijen</div><div class="pd-job-meta">ma 8 jun · 4u · ★★★★★</div></div><div class="pd-job-pay">+€60</div></div>
+          <div class="pd-job-row"><div class="pd-job-dot" style="background:var(--study);"></div><div><div class="pd-job-title">Bijles wiskunde · Oud-Beijerland</div><div class="pd-job-meta">di 2 jun · 2u · ★★★★★</div></div><div class="pd-job-pay">+€40</div></div>
+          <div class="pd-job-row"><div class="pd-job-dot" style="background:var(--moving);"></div><div><div class="pd-job-title">Meubels verplaatsen · Klaaswaal</div><div class="pd-job-meta">wo 28 mei · 3u · ★★★★☆</div></div><div class="pd-job-pay">+€60</div></div>
+          <div class="pd-job-row"><div class="pd-job-dot" style="background:var(--cleaning);"></div><div><div class="pd-job-title">Grondige schoonmaak · Oud-Beijerland</div><div class="pd-job-meta">zo 25 mei · 5u · ★★★★★</div></div><div class="pd-job-pay">+€90</div></div>
+          <div class="pd-job-row"><div class="pd-job-dot" style="background:var(--cleaning);"></div><div><div class="pd-job-title">Keukenschoonmaak · Spijkenisse</div><div class="pd-job-meta">do 22 mei · 4u · ★★★★★</div></div><div class="pd-job-pay">+€80</div></div>
+          <div class="pd-job-row"><div class="pd-job-dot" style="background:var(--repairs);"></div><div><div class="pd-job-title">IKEA meubels monteren · Barendrecht</div><div class="pd-job-meta">di 20 mei · 3u · ★★★★★</div></div><div class="pd-job-pay">+€66</div></div>
+          <div style="height:20px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML: ONDERIN NAVIGATIE -->
+    <div class="bottom-nav" id="bottomNav">
+      <button class="nav-btn active" id="nav-swipe" onclick="showPage('swipe',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        Swipen
+      </button>
+      <button class="nav-btn" id="nav-browse" onclick="showPage('browse',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Bladeren
+      </button>
+      <button class="nav-btn" id="nav-messages" onclick="showPage('messages',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="nav-dot" id="msgDot"></div>
+        Berichten
+      </button>
+      <button class="nav-btn" id="nav-post" onclick="showPage('post',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Plaatsen
+      </button>
+      <button class="nav-btn" id="nav-profile" onclick="showPage('profile',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profiel
+      </button>
+    </div>
+
+    <!-- HTML: ABONNEMENTEN MODAL -->
+    <div class="modal-overlay" id="subModal" onclick="closeSubModal(event)">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">⚡ Swipe Abonnementen</div>
+        <div class="modal-sub">Unlock meer swipes en reageer op meer klussen per maand.</div>
+        <div class="sub-plans">
+          <div class="sub-plan" id="sp-free" onclick="selectSubPlan('free',this)">
+            <div class="sub-plan-top"><div class="sp-name">Gratis</div><div class="sp-price" style="color:var(--t2);">$0</div></div>
+            <div class="sp-swipes">5 swipes per maand</div>
+          </div>
+          <div class="sub-plan featured active" id="sp-starter" onclick="selectSubPlan('starter',this)">
+            <div class="sp-tag purple">Beste deal</div>
+            <div class="sub-plan-top"><div class="sp-name">Starter</div><div class="sp-price" style="color:var(--purple);">$3/mnd</div></div>
+            <div class="sp-swipes">10 swipes per maand · Prioriteit bij matching</div>
+          </div>
+          <div class="sub-plan" id="sp-unlimited" onclick="selectSubPlan('unlimited',this)">
+            <div class="sp-tag amber">Meest gekozen</div>
+            <div class="sub-plan-top"><div class="sp-name">Onbeperkt</div><div class="sp-price" style="color:var(--amber);">$10/mnd</div></div>
+            <div class="sp-swipes">Onbeperkt swipen · Bekijk wie jou geliked heeft · Direct reageren</div>
+          </div>
+        </div>
+        <button class="confirm-btn" onclick="confirmSub()">Verder →</button>
+        <span class="cancel-link" onclick="closeSubModal()">Misschien later</span>
+      </div>
+    </div>
+
+    <!-- HTML: BETALING MODAL -->
+    <div class="modal-overlay" id="payModal" onclick="closePayModal(event)">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">Betaling</div>
+        <div class="modal-sub">Jouw advertentie gaat direct live na betaling.</div>
+        <div class="pay-feat">
+          <div class="pay-feat-row"><span class="pay-feat-icon">✅</span><div class="pay-feat-text"><b id="payPlanName">Basis Advertentie</b> — zichtbaar voor alle studenten in jouw omgeving</div></div>
+          <div class="pay-feat-row"><span class="pay-feat-icon">🔒</span><div class="pay-feat-text">Veilig betalen — annuleren of wijzigen altijd mogelijk</div></div>
+          <div class="pay-feat-row"><span class="pay-feat-icon">⚡</span><div class="pay-feat-text">Live binnen 60 seconden na betaling</div></div>
+        </div>
+        <div style="font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;">Betaalmethode</div>
+        <div class="pay-methods">
+          <div class="pay-method on" onclick="selectPayMethod(this)"><span class="icon">💳</span>Kaart</div>
+          <div class="pay-method" onclick="selectPayMethod(this)"><span class="icon">🍎</span>Apple Pay</div>
+          <div class="pay-method" onclick="selectPayMethod(this)"><span class="icon">🟢</span>iDEAL</div>
+        </div>
+        <div class="pay-summary">
+          <span class="pay-summary-l">Totaal vandaag</span>
+          <span class="pay-summary-r" id="paySummaryAmount">$2.99</span>
+        </div>
+        <button class="confirm-btn" onclick="confirmPayment()">Betalen &amp; Klus Plaatsen 🎉</button>
+        <span class="cancel-link" onclick="closePayModal()">Annuleren</span>
+      </div>
+    </div>
+
+    <!-- HTML: MATCH POPUP -->
+    <div class="match-popup" id="matchPopup">
+      <div class="match-anim">🎉</div>
+      <div class="match-title">Het is een <em>Match!</em></div>
+      <div class="match-desc" id="matchDesc">Gereageerd op een klus — stuur een bericht om op te vallen!</div>
+      <div class="match-ctas">
+        <button class="match-cta-1" onclick="goToMatchChat()">💬 Stuur een Bericht</button>
+        <button class="match-cta-2" onclick="closeMatch()">Blijf Swipen</button>
+      </div>
+    </div>
+
+    <!-- HTML: TOAST MELDING -->
+    <div class="toast" id="toast"></div>
+
+  </div><!-- /app-body -->
+</div><!-- /phone-shell -->
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+// ── DATA ──────────────────────────────────
+const AVATARS=[
+  {bg:'#0D2233',c:'#38BDF8',i:'MV'},{bg:'#0D2010',c:'#4ADE80',i:'AK'},
+  {bg:'#2A1006',c:'#FB923C',i:'LH'},{bg:'#261C02',c:'#FBB040',i:'RJ'},
+  {bg:'#1A1030',c:'#A78BFA',i:'PN'},{bg:'#201020',c:'#FB7185',i:'SW'},
+];
+const CAT={
+  cleaning:{cls:'cc-cleaning',label:'Schoonmaak'},
+  garden:{cls:'cc-garden',label:'Tuin'},
+  moving:{cls:'cc-moving',label:'Verhuizen'},
+  repairs:{cls:'cc-repairs',label:'Reparaties'},
+  study:{cls:'cc-study',label:'Bijles'},
+  other:{cls:'cc-other',label:'Overig'},
+};
+const PLANS={
+  free:{name:'Gratis',swipes:5,price:0},
+  starter:{name:'Starter',swipes:10,price:3},
+  unlimited:{name:'Onbeperkt',swipes:999,price:10},
+};
+const AUTO_REPLIES=[
+  "Bedankt voor je bericht! Dat klinkt goed.",
+  "Perfect — ik zie je dan graag tegemoet!",
+  "Heb je nog vragen over de klus? Stel ze gerust.",
+  "Mooi, ik bevestig de details binnenkort.",
+  "Top! Heb je eigen spullen of zorg ik daarvoor?",
+  "Klinkt goed — kun je me je beschikbaarheid doorgeven?",
+  "Ik kijk er naar uit! Ik stuur het adres op de dag zelf.",
+];
+
+let JOBS=[
+  {id:1,cat:'cleaning',title:'Grondige schoonmaak driekamerwoning',desc:'Woning grondig schoonmaken voor nieuwe huurders. Stofzuigen, dweilen, keuken ontvetten, badkamer schrobben. Alle middelen en materialen aanwezig.',pay:18,hours:5,loc:'Oud-Beijerland',date:'zo 7 jun',poster:'Maria van den Berg',avI:0,rating:4.8},
+  {id:2,cat:'garden',title:'Onkruid verwijderen en tuin opknappen',desc:'Onkruid wieden in bloembedden, hagen snoeien en gazon maaien. Kleine achtertuin — gereedschap staat in de schuur.',pay:15,hours:4,loc:'Cromstrijen',date:'ma 8 jun',poster:'Pieter Smit',avI:1,rating:5.0},
+  {id:3,cat:'moving',title:'Meubels naar opslagruimte verplaatsen',desc:'Bank, eettafel en 6 dozen verplaatsen van begane grond naar opslagruimte op 5 minuten rijden. Busje is geregeld — gewoon een extra paar handen nodig.',pay:20,hours:3,loc:'Klaaswaal',date:'wo 10 jun',poster:'Anna Jansen',avI:2,rating:4.7},
+  {id:4,cat:'study',title:'Bijles wiskunde voor VMBO-eindexamen',desc:'Mijn dochter (14) heeft moeite met algebra en meetkunde voor haar eindexamen. Op zoek naar een geduldige student voor 2x per week na school. Materiaal aanwezig.',pay:20,hours:2,loc:'Oud-Beijerland',date:'di & do',poster:'Sandra de Vries',avI:3,rating:4.9},
+  {id:5,cat:'repairs',title:'IKEA meubels in elkaar zetten',desc:'Twee KALLAX kasten en een PAX kledingkast monteren. Handleiding en schroevendraaiers aanwezig. Makkelijk 66 euro verdienen.',pay:22,hours:3,loc:'Barendrecht',date:'di 9 jun',poster:'Sofie Bakker',avI:4,rating:4.6},
+  {id:6,cat:'study',title:'Engels oefengesprekken voor volwassene',desc:'Volwassen leerling (B1-niveau) wil wekelijks 1 uur praten met een vlotte Engelssprekende student. Ontspannen sfeer bij mij thuis.',pay:18,hours:1,loc:'Spijkenisse',date:'wekelijks flexibel',poster:'Reza Ahmadi',avI:5,rating:5.0},
+  {id:7,cat:'cleaning',title:'Keuken grondig schoonmaken bij vertrek',desc:'Grondige keukenschoonmaak nodig — oven, afzuigkap, koelkast, alle kastfronten en werkbladen. Schoonmaakmiddelen aanwezig.',pay:20,hours:4,loc:'Spijkenisse',date:'do 11 jun',poster:'Lotte Vermeer',avI:1,rating:4.9},
+  {id:8,cat:'other',title:'Hond uitlaten twee keer per dag',desc:'Iemand nodig om mijn golden retriever (erg vriendelijk!) twee keer per dag uit te laten terwijl ik weg ben. Wandeling van 30 min. Voer aanwezig.',pay:12,hours:1,loc:'Oud-Beijerland',date:'14-21 jun',poster:'Jan Willems',avI:2,rating:5.0},
+  {id:9,cat:'study',title:'Theorie-examen rijbewijs voorbereiden',desc:'Mijn 17-jarige zoon wil worden overhoord voor zijn theorie-examen en verkeersborden oefenen. Drie a vier sessies aan de keukentafel.',pay:17,hours:1.5,loc:'Numansdorp',date:'Flexibele avonden',poster:'Kees Molenaar',avI:3,rating:4.8},
+  {id:10,cat:'garden',title:'Bolbloemen planten en borders opruimen',desc:'Ongeveer 200 bolbloemen planten en vier verhoogde borders netjes maken. Handschoenen en gereedschap aanwezig. Tijdstip is flexibel.',pay:14,hours:3,loc:'Numansdorp',date:'zo 14 jun',poster:'Els Molenaar',avI:0,rating:4.8},
+  {id:11,cat:'study',title:'Franse bijles voor HAVO mondeling',desc:'Mijn zoon heeft binnenkort zijn Frans mondeling en heeft oefengesprekken en grammatica-hulp nodig. Voorkeur voor tweetalige of Franstalige student.',pay:22,hours:2,loc:'Barendrecht',date:'Zaterdagochtenden',poster:'Tom Verhoeven',avI:4,rating:4.7},
+  {id:12,cat:'other',title:'Boodschappen doen en thuisbezorgen',desc:'Oudere bewoner zoekt wekelijks iemand voor boodschappen bij de Albert Heijn en bezorging op de tweede verdieping (lift aanwezig). Lijst wordt geprint.',pay:14,hours:2,loc:'Klaaswaal',date:'Elke vrijdag',poster:'Ria Hendriksen',avI:5,rating:5.0},
+  {id:13,cat:'other',title:'Zolder opruimen en spullen sorteren',desc:'Zolder vol dozen moet worden gesorteerd in bewaren, doneren en weggooien. Energieke en georganiseerde student voor een paar uurtjes.',pay:16,hours:4,loc:'Oud-Beijerland',date:'za 13 jun',poster:'Bert van Dijk',avI:0,rating:4.6},
+  {id:14,cat:'moving',title:'IKEA bestelling uitpakken en naar boven dragen',desc:'Oudere bewoner heeft hulp nodig bij het uitladen van IKEA-dozen en naar de eerste verdieping brengen. Lift aanwezig. Gezellige sfeer!',pay:16,hours:2,loc:'Oud-Beijerland',date:'vr 6 jun',poster:'Jan Willems',avI:2,rating:5.0},
+  {id:15,cat:'cleaning',title:'Wekelijkse schoonmaak op zaterdagochtend',desc:'Betrouwbare student gezocht voor schoonmaak van keuken, woonkamer en badkamer elke zaterdagochtend. Doorlopende afspraak — eenvoudig werk.',pay:15,hours:2,loc:'Oud-Beijerland',date:'Elke zaterdag',poster:'Hendrik de Vries',avI:3,rating:4.9},
+];
+
+// ── STATUS ──────────────────────────────────
+let swipeFilter='all';
+let deck=[], liked=new Set(), passed=new Set();
+let convos={}, activeChatId=null, pendingMatchJob=null, unread={};
+let replyI=0;
+let selectedSubPlan='starter';
+let selectedPostPlan='basic', selectedPostPrice=2.99;
+let currentPlan=PLANS.free;
+let swipesUsed=0;
+
+// ── STARTGESPREKKEN ──────────────────────────
+(function(){
+  convos[1]={job:JOBS[0],msgs:[
+    {from:'them',text:'Hoi! Ik zag je reactie. Ben je beschikbaar zondagochtend?',t:'09:14'},
+    {from:'me',text:'Ja, zondag werkt perfect! Rond 9 uur?',t:'09:22'},
+    {from:'them',text:'Top, 9 uur is goed. Ik heb alles klaarstaan. Tot dan!',t:'09:25'},
+  ]};
+  convos[2]={job:JOBS[1],msgs:[
+    {from:'them',text:'Hallo! Heb je ervaring met tuinieren?',t:'11:30'},
+  ]};
+  unread[2]=1;
+  liked.add(1);liked.add(2);
+  updateMsgDot();
+})();
+
+// ── NAVIGATIE ──────────────────────────────────
+function showPage(name,el){
+  document.getElementById('chatOverlay').classList.remove('open');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg) pg.classList.add('active');
+  const nb=document.getElementById('nav-'+name);
+  if(nb) nb.classList.add('active');
+  if(name==='browse') renderBrowse();
+  if(name==='messages') renderConvList();
+  if(name==='profile') renderProfile();
+  if(name==='swipe') rebuildDeck();
+}
+
+// Student → swipen, Huiseigenaar → plaatsen
+function goApp(role){
+  document.getElementById('page-splash').classList.remove('active');
+  if(role==='homeowner'){
+    showPage('post', document.getElementById('nav-post'));
+  } else {
+    showPage('swipe', document.getElementById('nav-swipe'));
+    rebuildDeck();
+  }
+}
+
+// ── SWIPE DECK ──────────────────────────────────
+function filteredJobs(){
+  return JOBS.filter(j=>!liked.has(j.id)&&!passed.has(j.id)&&(swipeFilter==='all'||j.cat===swipeFilter));
+}
+function setSwipeFilter(f,el){
+  swipeFilter=f;
+  document.querySelectorAll('#swipeFilters .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  rebuildDeck();
+}
+function rebuildDeck(){deck=[...filteredJobs()];renderDeck();}
+
+function renderDeck(){
+  const area=document.getElementById('deckArea');
+  updateSwipeCounter();
+  const vis=deck.slice(-3);
+  if(!vis.length){
+    area.innerHTML=`<div class="deck-empty"><div class="ei">✨</div><h3>Je hebt alles gezien!</h3><p>Kom later terug voor nieuwe klussen.</p><br><button class="btn-ghost" style="max-width:200px;" onclick="liked=new Set([1,2]);passed=new Set();rebuildDeck();">Opnieuw laden</button></div>`;
+    return;
+  }
+  area.innerHTML='';
+  vis.forEach((job,i)=>{
+    const card=buildCard(job);
+    if(i===vis.length-1){card.classList.add('top-card');attachDrag(card,job);}
+    else if(i===vis.length-2) card.classList.add('behind1');
+    else card.classList.add('behind2');
+    area.appendChild(card);
+  });
+}
+
+function buildCard(j){
+  const av=AVATARS[j.avI||0];
+  const c=CAT[j.cat]||CAT.other;
+  const div=document.createElement('div');
+  div.className=`swipe-card cat-${j.cat}`;
+  div.dataset.id=j.id;
+  div.innerHTML=`
+    <div class="stamp stamp-like">JA ♥</div>
+    <div class="stamp stamp-nope">NEE ✕</div>
+    <span class="scard-cat ${c.cls}">${c.label}</span>
+    <div class="scard-title">${j.title}</div>
+    <div class="scard-desc">${j.desc}</div>
+    <div class="scard-meta">
+      <span class="scard-chip">📍 ${j.loc}</span>
+      <span class="scard-chip">📅 ${j.date}</span>
+      <span class="scard-chip">⏱ ${j.hours}u</span>
+    </div>
+    <div class="scard-pay-row">
+      <div><div class="pay-big">€${j.pay}</div><div class="pay-sub">per uur</div></div>
+      <div class="pay-total"><div class="pay-total-n">€${j.pay*j.hours}</div><div class="pay-total-l">totaal</div></div>
+    </div>
+    <div class="scard-poster">
+      <div class="poster-av" style="background:${av.bg};color:${av.c};">${av.i}</div>
+      <div><div class="poster-name">${j.poster}</div><div class="poster-loc">${j.loc}</div></div>
+      <div class="poster-stars">★ ${j.rating}</div>
+    </div>`;
+  return div;
+}
+
+function attachDrag(card,job){
+  let sx,sy,cx=0,cy=0,dragging=false;
+  const start=(x,y)=>{sx=x;sy=y;dragging=true;card.style.transition='none';};
+  const move=(x,y)=>{
+    if(!dragging)return;
+    cx=x-sx;cy=y-sy;
+    card.style.transform=`translate(${cx}px,${cy}px) rotate(${cx*0.06}deg)`;
+    const r=Math.min(Math.abs(cx)/90,1);
+    card.querySelector('.stamp-like').style.opacity=cx>0?r:0;
+    card.querySelector('.stamp-nope').style.opacity=cx<0?r:0;
+  };
+  const end=()=>{
+    if(!dragging)return;dragging=false;
+    card.style.transition='transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94)';
+    if(cx>85) flyOut('right',card,job);
+    else if(cx<-85) flyOut('left',card,job);
+    else{card.style.transform='';card.querySelector('.stamp-like').style.opacity=0;card.querySelector('.stamp-nope').style.opacity=0;}
+    cx=0;cy=0;
+  };
+  card.addEventListener('mousedown',e=>start(e.clientX,e.clientY));
+  window.addEventListener('mousemove',e=>{if(dragging)move(e.clientX,e.clientY);});
+  window.addEventListener('mouseup',end);
+  card.addEventListener('touchstart',e=>start(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  card.addEventListener('touchmove',e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  card.addEventListener('touchend',end);
+}
+
+function flyOut(dir,card,job){
+  const x=dir==='right'?500:-500;
+  card.style.transition='transform 0.4s ease';
+  card.style.transform=`translate(${x}px,60px) rotate(${dir==='right'?25:-25}deg)`;
+  setTimeout(()=>afterSwipe(dir,job),340);
+}
+
+function doSwipe(dir){
+  if(swipesUsed>=currentPlan.swipes){openSubModal();return;}
+  const job=deck[deck.length-1];
+  if(!job)return;
+  const top=document.querySelector('.swipe-card.top-card');
+  if(top)flyOut(dir,top,job);
+}
+
+function afterSwipe(dir,job){
+  swipesUsed++;
+  updateSwipeCounter();
+  if(swipesUsed>=currentPlan.swipes) document.getElementById('limitBanner').style.display='flex';
+  if(dir==='right'){
+    liked.add(job.id);
+    if(!convos[job.id]){convos[job.id]={job,msgs:[]};setTimeout(()=>autoReply(job.id),1400+Math.random()*1000);}
+    pendingMatchJob=job;
+    showMatch(job);
+  } else {
+    passed.add(job.id);deck.pop();renderDeck();
+  }
+}
+
+function updateSwipeCounter(){
+  const rem=Math.max(0,currentPlan.swipes-swipesUsed);
+  const el=document.getElementById('swipeCountDisplay');
+  if(el) el.textContent=currentPlan.swipes>=999?'∞':rem;
+}
+
+// ── MATCH ──────────────────────────────────────
+function showMatch(job){
+  document.getElementById('matchDesc').textContent=`Gereageerd op "${job.title}" van ${job.poster}. Stuur een bericht om op te vallen!`;
+  document.getElementById('matchPopup').classList.add('show');
+}
+function closeMatch(){document.getElementById('matchPopup').classList.remove('show');deck.pop();renderDeck();}
+function goToMatchChat(){
+  document.getElementById('matchPopup').classList.remove('show');
+  deck.pop();renderDeck();
+  showPage('messages');
+  if(pendingMatchJob)openChat(pendingMatchJob.id);
+}
+
+// ── BROWSE + FILTERS ───────────────────────────
+let browseFilter='all';
+let activeCats=new Set();
+let filterMinPay=10, filterMinHours=1, filterMinRating=0, filterMaxDist=25;
+let filterSort='recent';
+let filterRecurring=false, filterSupplies=false, filterFlexible=false, filterUnseen=true;
+
+function openFilterSheet(){document.getElementById('filterOverlay').classList.add('open');}
+function closeFilterSheet(){document.getElementById('filterOverlay').classList.remove('open');}
+function filterOverlayClick(e){if(e.target===document.getElementById('filterOverlay'))closeFilterSheet();}
+
+function toggleCat(btn){
+  const cat=btn.dataset.cat;
+  if(activeCats.has(cat)){activeCats.delete(cat);btn.classList.remove('on');}
+  else{activeCats.add(cat);btn.classList.add('on');}
+}
+
+function selectSort(btn){
+  document.querySelectorAll('.fs-sort-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');filterSort=btn.dataset.sort;
+}
+
+function updateSliderLabel(sliderId,labelId,fmt){
+  document.getElementById(labelId).textContent=fmt(document.getElementById(sliderId).value);
+}
+const RATING_STEPS=[0,4.0,4.3,4.6,4.8];
+const RATING_LABELS=['Alle','4.0+','4.3+','4.6+','4.8+'];
+function updateRatingLabel(){
+  document.getElementById('ratingLabel').textContent=RATING_LABELS[parseInt(document.getElementById('ratingSlider').value)];
+}
+
+function resetFilters(){
+  activeCats.clear();
+  document.querySelectorAll('.fs-cat-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('distSlider').value=25;document.getElementById('distLabel').textContent='25 km';
+  document.getElementById('paySlider').value=10;document.getElementById('payLabel').textContent='€10/uur';
+  document.getElementById('hoursSlider').value=1;document.getElementById('hoursLabel').textContent='1 uur';
+  document.getElementById('ratingSlider').value=0;document.getElementById('ratingLabel').textContent='Alle';
+  document.querySelectorAll('.fs-sort-btn').forEach(b=>b.classList.remove('on'));
+  document.querySelector('[data-sort="recent"]').classList.add('on');filterSort='recent';
+  document.getElementById('tog-recurring').classList.remove('on');
+  document.getElementById('tog-supplies').classList.remove('on');
+  document.getElementById('tog-flexible').classList.remove('on');
+  document.getElementById('tog-unseen').classList.add('on');
+  applyFilters();
+}
+
+function applyFilters(){
+  filterMinPay=parseInt(document.getElementById('paySlider').value)||10;
+  filterMinHours=parseInt(document.getElementById('hoursSlider').value)||1;
+  filterMinRating=RATING_STEPS[parseInt(document.getElementById('ratingSlider').value)||0];
+  filterMaxDist=parseInt(document.getElementById('distSlider').value)||25;
+  filterRecurring=document.getElementById('tog-recurring').classList.contains('on');
+  filterSupplies=document.getElementById('tog-supplies').classList.contains('on');
+  filterFlexible=document.getElementById('tog-flexible').classList.contains('on');
+  filterUnseen=document.getElementById('tog-unseen').classList.contains('on');
+  filterSort=document.querySelector('.fs-sort-btn.on')?.dataset.sort||'recent';
+  renderBrowse();updateActiveChips();
+}
+
+function updateActiveChips(){
+  const chips=[];
+  if(activeCats.size>0){
+    const catNames={cleaning:'Schoonmaak',garden:'Tuin',moving:'Verhuizen',repairs:'Reparaties',study:'Bijles',other:'Overig'};
+    [...activeCats].forEach(c=>chips.push({label:catNames[c],key:'cat:'+c}));
+  }
+  if(filterMinPay>10) chips.push({label:'Min. €'+filterMinPay+'/uur',key:'pay'});
+  if(filterMinHours>1) chips.push({label:'Min. '+filterMinHours+'u',key:'hours'});
+  if(filterMinRating>0) chips.push({label:'★'+filterMinRating+'+',key:'rating'});
+  if(filterMaxDist<50) chips.push({label:'max '+filterMaxDist+'km',key:'dist'});
+  if(filterRecurring) chips.push({label:'Doorlopend',key:'recurring'});
+  if(filterSupplies) chips.push({label:'Spullen aanwezig',key:'supplies'});
+  if(filterFlexible) chips.push({label:'Flexibele datum',key:'flexible'});
+  document.getElementById('filterOpenBtn').classList.toggle('has-filters',chips.length>0);
+  document.getElementById('activeChips').innerHTML=chips.map(ch=>
+    `<div class="f-active-chip" onclick="removeChip('${ch.key}')">${esc(ch.label)}<span class="f-active-chip-x">×</span></div>`
+  ).join('');
+}
+
+function removeChip(key){
+  if(key.startsWith('cat:')){
+    const cat=key.slice(4);activeCats.delete(cat);
+    document.querySelector(`.fs-cat-btn[data-cat="${cat}"]`)?.classList.remove('on');
+  } else if(key==='pay'){document.getElementById('paySlider').value=10;document.getElementById('payLabel').textContent='€10/uur';}
+  else if(key==='hours'){document.getElementById('hoursSlider').value=1;document.getElementById('hoursLabel').textContent='1 uur';}
+  else if(key==='rating'){document.getElementById('ratingSlider').value=0;document.getElementById('ratingLabel').textContent='Alle';}
+  else if(key==='dist'){document.getElementById('distSlider').value=50;document.getElementById('distLabel').textContent='50 km';}
+  else if(key==='recurring') document.getElementById('tog-recurring').classList.remove('on');
+  else if(key==='supplies') document.getElementById('tog-supplies').classList.remove('on');
+  else if(key==='flexible') document.getElementById('tog-flexible').classList.remove('on');
+  applyFilters();
+}
+
+function renderBrowse(){
+  let list=[...JOBS];
+  if(activeCats.size>0) list=list.filter(j=>activeCats.has(j.cat));
+  list=list.filter(j=>j.pay>=filterMinPay);
+  list=list.filter(j=>j.hours>=filterMinHours);
+  if(filterMinRating>0) list=list.filter(j=>j.rating>=filterMinRating);
+  if(filterUnseen) list=list.filter(j=>!liked.has(j.id));
+  if(filterFlexible) list=list.filter(j=>j.date.toLowerCase().includes('flex')||j.date.includes('&')||j.date.toLowerCase().includes('elke')||j.date.toLowerCase().includes('wekelijks'));
+  if(filterRecurring) list=list.filter(j=>j.date.toLowerCase().includes('elke')||j.date.toLowerCase().includes('wekelijks')||j.date.includes('&'));
+  if(filterSupplies) list=list.filter(j=>j.desc.toLowerCase().includes('aanwezig')||j.desc.toLowerCase().includes('geleverd'));
+  if(filterSort==='pay-desc') list.sort((a,b)=>b.pay-a.pay);
+  else if(filterSort==='pay-asc') list.sort((a,b)=>a.pay-b.pay);
+  else if(filterSort==='hours') list.sort((a,b)=>b.hours-a.hours);
+  else list.sort((a,b)=>b.id-a.id);
+  document.getElementById('browseCount').textContent=`${list.length} advertentie${list.length!==1?'s':''}`;
+  if(!list.length){
+    document.getElementById('browseGrid').innerHTML=`<div style="padding:40px 20px;text-align:center;color:var(--t3);"><div style="font-size:2.5rem;margin-bottom:12px;">🔍</div><div style="font-family:Syne,sans-serif;font-size:16px;font-weight:700;color:var(--t1);margin-bottom:6px;">Geen klussen gevonden</div><div style="font-size:14px;">Pas je filters aan voor meer resultaten.</div></div>`;
+    return;
+  }
+  const c=CAT;
+  document.getElementById('browseGrid').innerHTML=list.map(j=>`
+    <div class="bcard cat-${j.cat}" onclick="browseApply(${j.id})">
+      <div class="bcard-top">
+        <span class="scard-cat ${c[j.cat]?.cls||'cc-other'}" style="margin-bottom:0;">${c[j.cat]?.label||'Overig'}</span>
+        ${liked.has(j.id)?'<span class="applied-tag">Gereageerd</span>':''}
+        <span class="bcard-pay" style="margin-left:auto;">€${j.pay}/uur</span>
+      </div>
+      <div class="bcard-title">${j.title}</div>
+      <div class="bcard-desc">${j.desc}</div>
+      <div class="bcard-footer"><span>📍 ${j.loc}</span><span>⏱ ${j.hours}u</span><span>€${j.pay*j.hours} totaal</span></div>
+    </div>`).join('');
+}
+
+function browseApply(id){
+  const j=JOBS.find(x=>x.id===id);if(!j)return;
+  if(liked.has(id)){showPage('messages');openChat(id);return;}
+  if(swipesUsed>=currentPlan.swipes){openSubModal();return;}
+  liked.add(id);swipesUsed++;updateSwipeCounter();
+  if(!convos[id]){convos[id]={job:j,msgs:[]};setTimeout(()=>autoReply(id),1500);}
+  pendingMatchJob=j;renderBrowse();showMatch(j);
+}
+
+// ── BERICHTEN ──────────────────────────────────
+function updateMsgDot(){
+  const total=Object.values(unread).reduce((s,v)=>s+v,0);
+  document.getElementById('msgDot').classList.toggle('show',total>0);
+}
+function renderConvList(){
+  const keys=Object.keys(convos);
+  document.getElementById('msgSubtitle').textContent=`${keys.length} gesprek${keys.length!==1?'ken':''}`;
+  if(!keys.length){
+    document.getElementById('convList').innerHTML=`<div style="padding:40px 20px;text-align:center;color:var(--t3);font-size:14px;">Nog geen gesprekken.<br>Like een klus om te beginnen!</div>`;
+    return;
+  }
+  document.getElementById('convList').innerHTML=keys.map(id=>{
+    const c=convos[id];const av=AVATARS[c.job.avI||0];
+    const last=c.msgs[c.msgs.length-1];
+    const preview=last?(last.from==='me'?'Jij: ':'')+last.text:'Stuur een berichtje!';
+    const u=unread[id]||0;
+    return `<div class="conv-row" onclick="openChat(${id})">
+      <div class="c-av" style="background:${av.bg};color:${av.c};">${av.i}<div class="online-ring"></div></div>
+      <div style="flex:1;min-width:0;"><div class="c-name">${c.job.poster}</div><div class="c-preview">${esc(preview)}</div></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        <span class="c-time">${last?last.t:''}</span>
+        ${u?`<div class="unread-badge">${u}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function openChat(id){
+  const c=convos[id];if(!c)return;
+  activeChatId=id;delete unread[id];updateMsgDot();
+  const av=AVATARS[c.job.avI||0];
+  const el=document.getElementById('chatAv');
+  el.style.background=av.bg;el.style.color=av.c;el.textContent=av.i;
+  document.getElementById('chatHName').textContent=c.job.poster;
+  document.getElementById('chatJobTag').textContent='Over: '+c.job.title;
+  renderMsgs(id);
+  document.getElementById('chatOverlay').classList.add('open');
+}
+function closeChat(){document.getElementById('chatOverlay').classList.remove('open');renderConvList();}
+function renderMsgs(id){
+  const c=convos[id];
+  const area=document.getElementById('msgsArea');
+  if(!c.msgs.length){area.innerHTML=`<div style="text-align:center;color:var(--t3);font-size:13px;padding:2rem;">Stuur een berichtje naar ${c.job.poster}!</div>`;return;}
+  area.innerHTML=c.msgs.map(m=>`
+    <div class="msg-row ${m.from}"><div class="bubble">${esc(m.text)}</div><div class="msg-time">${m.t}</div></div>`).join('');
+  setTimeout(()=>{area.scrollTop=area.scrollHeight;},40);
+}
+function chatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function sendMsg(){
+  const field=document.getElementById('chatField');
+  const text=field.innerText.trim();
+  if(!text||!activeChatId)return;
+  const now=new Date();
+  const t=`${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+  convos[activeChatId].msgs.push({from:'me',text,t});
+  field.innerText='';renderMsgs(activeChatId);
+  setTimeout(()=>autoReply(activeChatId),1200+Math.random()*1500);
+}
+function autoReply(id){
+  if(!convos[id])return;
+  const now=new Date();
+  const t=`${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+  const text=AUTO_REPLIES[replyI++%AUTO_REPLIES.length];
+  convos[id].msgs.push({from:'them',text,t});
+  if(activeChatId==id){renderMsgs(id);}
+  else{unread[id]=(unread[id]||0)+1;updateMsgDot();toast(`${convos[id].job.poster}: ${text.slice(0,36)}…`);}
+}
+
+// ── KLUS PLAATSEN ──────────────────────────────
+function selectPostPlan(el){
+  document.querySelectorAll('.plan-card').forEach(c=>{c.classList.remove('selected');c.querySelector('.plan-radio-dot').style.display='none';});
+  el.classList.add('selected');el.querySelector('.plan-radio-dot').style.display='block';
+  selectedPostPlan=el.dataset.plan;selectedPostPrice=parseFloat(el.dataset.price);
+}
+function openPaySheet(){
+  const title=document.getElementById('fTitle').value.trim();
+  const desc=document.getElementById('fDesc').value.trim();
+  const pay=document.getElementById('fPay').value;
+  const hours=document.getElementById('fHours').value;
+  const loc=document.getElementById('fLocation').value.trim();
+  const name=document.getElementById('fName').value.trim();
+  if(!title||!desc||!pay||!hours||!loc||!name){toast('Vul eerst alle velden in');return;}
+  const planNames={basic:'Basis Advertentie',featured:'Uitgelichte Advertentie',urgent:'Urgente Plaatsing'};
+  document.getElementById('payPlanName').textContent=planNames[selectedPostPlan]||'Basis Advertentie';
+  document.getElementById('paySummaryAmount').textContent=`$${selectedPostPrice.toFixed(2)}`;
+  document.getElementById('payModal').classList.add('open');
+}
+function closePayModal(e){if(!e||e.target===document.getElementById('payModal'))document.getElementById('payModal').classList.remove('open');}
+function selectPayMethod(el){document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('on'));el.classList.add('on');}
+function confirmPayment(){
+  const cat=document.getElementById('fCat').value;
+  const title=document.getElementById('fTitle').value.trim();
+  const desc=document.getElementById('fDesc').value.trim();
+  const pay=parseInt(document.getElementById('fPay').value)||15;
+  const hours=parseInt(document.getElementById('fHours').value)||2;
+  const date=document.getElementById('fDate').value||'Flexibel';
+  const loc=document.getElementById('fLocation').value.trim();
+  const name=document.getElementById('fName').value.trim();
+  const newJob={id:Date.now(),cat,title,desc,pay,hours,loc,date,poster:name,avI:Math.floor(Math.random()*AVATARS.length),rating:5.0};
+  JOBS.unshift(newJob);
+  document.getElementById('payModal').classList.remove('open');
+  ['fTitle','fDesc','fPay','fHours','fDate','fLocation','fName'].forEach(i=>document.getElementById(i).value='');
+  toast('Klus geplaatst en live! Studenten kunnen hem nu zien.');
+  setTimeout(()=>showPage('swipe',document.getElementById('nav-swipe')),1000);
+}
+
+// ── ABONNEMENTEN ───────────────────────────────
+function openSubModal(){document.getElementById('subModal').classList.add('open');}
+function closeSubModal(e){if(!e||e.target===document.getElementById('subModal'))document.getElementById('subModal').classList.remove('open');}
+function selectSubPlan(id,el){
+  selectedSubPlan=id;
+  document.querySelectorAll('.sub-plan').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+function confirmSub(){
+  currentPlan=PLANS[selectedSubPlan]||PLANS.free;
+  swipesUsed=Math.min(swipesUsed,currentPlan.swipes);
+  document.getElementById('subModal').classList.remove('open');
+  document.getElementById('limitBanner').style.display='none';
+  updateSwipeCounter();updateProfileSub();
+  const names={free:'Gratis',starter:'Starter ($3/mnd)',unlimited:'Onbeperkt ($10/mnd)'};
+  toast(`Abonnement gewijzigd naar ${names[selectedSubPlan]||'Gratis'}!`);
+  renderDeck();
+}
+function updateProfileSub(){
+  const pct=currentPlan.swipes>=999?100:Math.min(100,(swipesUsed/currentPlan.swipes)*100);
+  document.getElementById('subPlanName').textContent=currentPlan.name+' Abonnement';
+  document.getElementById('subPlanDesc').textContent=currentPlan.swipes>=999?'Onbeperkt swipen per maand':`${currentPlan.swipes} swipes per maand`;
+  document.getElementById('subFill').style.width=pct+'%';
+  document.getElementById('subUsed').textContent=currentPlan.swipes>=999?`${swipesUsed} gebruikt (onbeperkt)`:`${swipesUsed} van ${currentPlan.swipes} gebruikt`;
+}
+
+// ── PROFIEL ────────────────────────────────────
+function renderProfile(){
+  document.getElementById('pLiked').textContent=liked.size;
+  updateProfileSub();
+  const ll=document.getElementById('likedList');
+  if(!liked.size){ll.innerHTML='<div style="font-size:13px;color:var(--t3);padding:4px;">Nog geen gelikte klussen — begin met swipen!</div>';return;}
+  ll.innerHTML=[...liked].map(id=>{
+    const j=JOBS.find(x=>x.id===id);if(!j)return'';
+    const c=CAT[j.cat]||CAT.other;
+    const hasChat=!!convos[id];
+    return `<div class="bcard cat-${j.cat}">
+      <div class="bcard-top">
+        <span class="scard-cat ${c.cls}" style="margin-bottom:0;">${c.label}</span>
+        ${hasChat?`<span onclick="showPage('messages');openChat(${id})" style="margin-left:auto;background:var(--green-dim);color:var(--green);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;">Chat</span>`:''}
+        <span class="bcard-pay" style="${hasChat?'':'margin-left:auto;'}">€${j.pay}/uur</span>
+      </div>
+      <div class="bcard-title">${j.title}</div>
+      <div class="bcard-footer"><span>📍 ${j.loc}</span><span>⏱ ${j.hours}u</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ── PROFIEL DETAIL OVERLAY ─────────────────────
+function openProfileDetail(){
+  document.getElementById('profileOverlay').classList.add('open');
+  setPdTab('overzicht',document.querySelector('.pd-tab'));
+}
+function closeProfileDetail(){document.getElementById('profileOverlay').classList.remove('open');}
+function setPdTab(name,el){
+  document.querySelectorAll('.pd-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.pd-tab-content').forEach(c=>c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const content=document.getElementById('pd-'+name);
+  if(content) content.classList.add('active');
+}
+
+// ── HULPFUNCTIES ───────────────────────────────
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ── INITIALISATIE ──────────────────────────────
+rebuildDeck();
+renderBrowse();
+</script>
+</body>
+</html>
